@@ -11,6 +11,7 @@ and the global `~/.claude/CLAUDE.md`; do not duplicate them here.
 | `Handicap.u` | The compiled package, as downloaded. This is what the server runs. |
 | `Handicap.int` | Mutator-list entry (`Handicap.HandicapMutator`). |
 | `Source code/Handicap/Classes/Handicap.uc` | Source for class `HandicapMutator`. |
+| `LICENSE` | Author credit (Chromelium) and the no-restrictions permission. |
 | `README.md` | Features, install, commands and configuration. |
 | `open-items.md` | Outstanding checks and git actions. |
 | `MEMORY.md` | Root causes, ruled-out theories, conventions and change log. |
@@ -18,8 +19,8 @@ and the global `~/.claude/CLAUDE.md`; do not duplicate them here.
 
 ## Project Notes
 
-- **License:** the original author allows anyone to modify it however they want, with no
-  restrictions, so the public repo and local changes are fine.
+- **License:** the original author, Chromelium, allows anyone to modify it however they want, with no
+  restrictions, so the public repo and local changes are fine. Keep the credit in `LICENSE` and `README.md`.
 - **Install as a plain mutator**, not a ServerActor. It's server-side only, so it must not be added to
   `ServerPackages`.
 - **The source filename doesn't match the class name**: `Handicap.uc` declares `class HandicapMutator`.

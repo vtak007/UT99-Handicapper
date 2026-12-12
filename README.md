@@ -5,8 +5,8 @@ themselves: they can lower the damage and knockback their weapons deal to other 
 damage other players deal to them. It's useful for evening out matches between players of very
 different skill.
 
-This is third-party code from the UT99 forums. The author allows anyone to modify it however they want,
-with no restrictions. The files here are the original download: the compiled package, its `.int`, and
+Created by **Chromelium** and shared on the UT99 forums. The author allows anyone to modify it however
+they want, with no restrictions (see `LICENSE`). The files here are the original download: the compiled package, its `.int`, and
 the source.
 
 ## Features
@@ -61,3 +61,8 @@ repo.
 
 - UT99 (written for v469).
 - Supports up to 64 handicapped players at a time.
+
+## Credits and license
+
+The Handicap mutator was created by **Chromelium**. It may be used, modified and redistributed with no
+restrictions; see `LICENSE`.

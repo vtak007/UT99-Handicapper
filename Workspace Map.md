@@ -10,7 +10,7 @@ tags: [workspace-map, ut99, handicap]
 # 🗺️ UT99 Handicapper — Workspace Map
 
 > [!NOTE]
-> **What this is:** a third-party, server-only UT99 mutator. It lets each player reduce their
+> **What this is:** a third-party, server-only UT99 mutator by Chromelium. It lets each player reduce their
 > outgoing damage and knockback, or increase the damage they take from other players.
 
 Files: see the **Key Files** table in `CLAUDE.md`. Build and install notes: `CLAUDE.md` and
@@ -23,6 +23,7 @@ Files: see the **Key Files** table in `CLAUDE.md`. Build and install notes: `CLA
 | `Handicap.u`, `Handicap.int` | Compiled package and its mutator-list entry (original download) |
 | `Source code/Handicap/Classes/Handicap.uc` | Single source file, class `HandicapMutator` |
 | `README.md`, `CLAUDE.md`, `MEMORY.md`, `open-items.md` | Project docs |
+| `LICENSE` | Author credit and no-restrictions permission |
 
 ## Module map
 
