@@ -5,6 +5,7 @@
 | # | Item | Status |
 |---|---|---|
 | 1 | Install and test on the FMJ server | Open — not yet installed |
+| 2 | Source filename ≠ class name | Accepted — only matters on rebuild |
 
 ## VERIFY
 
@@ -24,7 +25,7 @@ None.
 
 ## ACCEPTED
 
-None.
+2. The source file `Handicap.uc` declares `class HandicapMutator`; rename it to `HandicapMutator.uc` before any rebuild (not yet confirmed with `ucc make`). The shipped `Handicap.u` is unaffected.
 
 ## Git Actions Outstanding
 

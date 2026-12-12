@@ -19,6 +19,7 @@ None.
 
 ## CHANGE LOG
 
+- 2026-12-12 — Added open item #2 (source filename vs class name, unconfirmed until a rebuild).
 - 2026-12-12 — Fixed the config section name in the docs to `[Handicap.HandicapMutator]` in `HandicapMutator.ini`.
 - 2026-12-12 — Added LICENSE (no-restrictions permission) crediting Chromelium as the author; credited in README and CLAUDE.md.
 - 2026-12-12 — Recorded the author's no-restrictions permission; added README.md, CLAUDE.md and Workspace Map.md.
