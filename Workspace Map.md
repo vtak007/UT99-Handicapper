@@ -54,7 +54,7 @@ flowchart LR
 | Piece | Symbol(s) | Note |
 |---|---|---|
 | Per-player handicaps | `HPlayer[]`, `HOut[]`, `HIn[]` | Memory only; a slot frees itself when the `PlayerPawn` is destroyed. Lost on map change or reconnect |
-| Admin settings | `bAnnounceHandicap`, `MaxIncomingPercent` | `[HandicapMutator.HandicapMutator]`; written only by `HandleAnnounce` via `SaveConfig()` |
+| Admin settings | `bAnnounceHandicap`, `MaxIncomingPercent` | `[Handicap.HandicapMutator]` in `System\HandicapMutator.ini`; written only by `HandleAnnounce` via `SaveConfig()` |
 
 ## External pieces (outside the repo)
 

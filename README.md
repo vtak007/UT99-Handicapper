@@ -49,7 +49,7 @@ Type these in the in-game console.
 
 ## Configuration
 
-The settings are in the `[HandicapMutator.HandicapMutator]` section. `.ini` files are not tracked in this
+The settings are in the `[Handicap.HandicapMutator]` section of `System\HandicapMutator.ini`. `.ini` files are not tracked in this
 repo.
 
 | Setting | Default | Meaning |
