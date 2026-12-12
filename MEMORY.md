@@ -10,7 +10,8 @@ None.
 
 ## PROJECT CONVENTIONS
 
-- Third-party mutator downloaded from a forum. It is not our code, so keep the original files unmodified unless a change is deliberately made on a branch.
+- Third-party mutator downloaded from a forum. The author lets anyone modify it however they want, with no restrictions, so a public repo and local changes are fine. Make changes on a feature branch.
+- The source file `Handicap.uc` declares `class HandicapMutator`. To rebuild, place it as `HandicapMutator.uc` in the build tree (UCC expects the filename to match the class).
 - Install as a plain **mutator** (mutator list), not a ServerActor. It is server-side only, so it does **not** go in `ServerPackages`.
 - Config section: `[HandicapMutator.HandicapMutator]`, with `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
 - `.ini` files stay untracked (global excludesFile).
@@ -18,4 +19,5 @@ None.
 
 ## CHANGE LOG
 
+- 2026-12-12 — Recorded the author's no-restrictions permission; added README.md, CLAUDE.md and Workspace Map.md.
 - 2026-12-12 — Repo created; imported the original `Handicap.u`, `Handicap.int` and source; seeded MEMORY.md and open-items.md.

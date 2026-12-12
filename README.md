@@ -1,0 +1,63 @@
+# UT99 Handicapper
+
+A server-side **handicap mutator** for Unreal Tournament 99. It lets each player voluntarily weaken
+themselves: they can lower the damage and knockback their weapons deal to other players, or raise the
+damage other players deal to them. It's useful for evening out matches between players of very
+different skill.
+
+This is third-party code from the UT99 forums. The author allows anyone to modify it however they want,
+with no restrictions. The files here are the original download: the compiled package, its `.int`, and
+the source.
+
+## Features
+
+- **Outgoing handicap**, set with `mutate handicap <0-99>`: reduces your weapons' damage **and**
+  knockback against other players by that percentage.
+- **Incoming handicap**, set with `mutate handicapincomingdmg <100-max>`: multiplies the damage other
+  players deal to you (100 = normal, 200 = double).
+- **Self-damage and world damage are never changed**, so rocket jumps behave normally.
+- **Optional public announcements** whenever a player changes their handicap. An admin can toggle
+  them.
+- **Chains properly with other damage mutators.** It calls the next damage mutator, so the rest of the
+  mutator stack isn't affected.
+- **Fractional damage is rounded probabilistically**, so fast-firing weapons still deal the correct
+  average damage.
+
+A handicap lasts through deaths and respawns. It is lost on disconnect/reconnect and on map change.
+
+## Install
+
+Server-only: clients don't need it, so leave it **out of `ServerPackages`**.
+
+1. Copy `Handicap.u` and `Handicap.int` to the server's `System\` folder.
+2. Add it to the server's mutator list as `Handicap.HandicapMutator`. It's a plain mutator, not a
+   `ServerActor`.
+3. Restart the server or change the map.
+
+## Commands
+
+Type these in the in-game console.
+
+| Command | Who | Effect |
+|---|---|---|
+| `mutate handicap` | Anyone | Shows your outgoing handicap |
+| `mutate handicap <0-99>` | Anyone | Sets your outgoing handicap (0 = none) |
+| `mutate handicapincomingdmg` | Anyone | Shows your incoming damage multiplier |
+| `mutate handicapincomingdmg <100-max>` | Anyone | Sets your incoming damage multiplier (100 = normal) |
+| `mutate handicapannounce` | Anyone | Shows whether announcements are on |
+| `mutate handicapannounce <on\|off>` | Admin | Turns announcements on or off and saves the setting |
+
+## Configuration
+
+The settings are in the `[HandicapMutator.HandicapMutator]` section. `.ini` files are not tracked in this
+repo.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `bAnnounceHandicap` | `False` | Tell everyone when a player sets or changes a handicap |
+| `MaxIncomingPercent` | `1000` | Highest value allowed for `handicapincomingdmg` (values below 100 reset to 1000) |
+
+## Requirements
+
+- UT99 (written for v469).
+- Supports up to 64 handicapped players at a time.
