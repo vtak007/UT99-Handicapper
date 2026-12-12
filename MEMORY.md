@@ -13,7 +13,7 @@ None.
 - Third-party mutator by **Chromelium**, downloaded from a forum. The author lets anyone modify it however they want, with no restrictions, so a public repo and local changes are fine. Make changes on a feature branch.
 - The source file `Handicap.uc` declares `class HandicapMutator`. To rebuild, place it as `HandicapMutator.uc` in the build tree (UCC expects the filename to match the class).
 - Install as a plain **mutator** (mutator list), not a ServerActor. It is server-side only, so it does **not** go in `ServerPackages`.
-- Config section: `[Handicap.HandicapMutator]` in `System\HandicapMutator.ini` (`config(HandicapMutator)` sets the file; the section is Package.Class). The source comment saying `[HandicapMutator.HandicapMutator]` is wrong. Settings: with `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
+- Config section: `[Handicap.HandicapMutator]` in `System\HandicapMutator.ini` (`config(HandicapMutator)` sets the file; the section is Package.Class). The source comment saying `[HandicapMutator.HandicapMutator]` is wrong. Settings: `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
 - `.ini` files stay untracked (global excludesFile).
 - Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
 
