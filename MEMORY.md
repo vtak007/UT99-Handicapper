@@ -1,0 +1,21 @@
+# MEMORY — UT99 Handicapper
+
+## CONFIRMED ROOT CAUSES
+
+None.
+
+## RULED-OUT THEORIES
+
+- Malware or hidden behaviour in the downloaded `Handicap.zip` was ruled out on 2026-12-12. The source has no URLs, IPs or network classes, runs no console commands, does no file I/O beyond its own `SaveConfig()` (admin-gated), and changes no other players' settings. The compiled `Handicap.u` was parsed and matches the source: one class `HandicapMutator`, standard Core/Engine imports only, and the embedded source is identical to `Handicap.uc`.
+
+## PROJECT CONVENTIONS
+
+- Third-party mutator downloaded from a forum. It is not our code, so keep the original files unmodified unless a change is deliberately made on a branch.
+- Install as a plain **mutator** (mutator list), not a ServerActor. It is server-side only, so it does **not** go in `ServerPackages`.
+- Config section: `[HandicapMutator.HandicapMutator]`, with `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
+- `.ini` files stay untracked (global excludesFile).
+- Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
+
+## CHANGE LOG
+
+- 2026-12-12 — Repo created; imported the original `Handicap.u`, `Handicap.int` and source; seeded MEMORY.md and open-items.md.

@@ -1,0 +1,2 @@
+[Public]
+Object=(Name=Handicap.HandicapMutator,Class=Class,MetaClass=Engine.Mutator,Description="Handicap,Lets players voluntarily reduce their weapon damage (mutate handicap 0-99 in console)")
