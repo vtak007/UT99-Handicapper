@@ -13,6 +13,11 @@
 // Settings persist across deaths and respawns, but are tied to the player's
 // actor, so they are lost on disconnect/reconnect (and on map change).
 // Self-damage (rocket jumps etc.) is never modified.
+//
+// Handicaps scale the damage BEFORE armor, so armor loses charge in line with
+// the handicap. The stock armor step runs before damage mutators, so each
+// player carries an invisible HandicapArmorProbe that records the hit; the
+// mutator then redoes the armor step on the scaled damage (ReplayArmor).
 //=============================================================================
 class HandicapMutator extends Mutator config(HandicapMutator);
 
@@ -38,6 +43,124 @@ function PostBeginPlay()
 
 	// Needed so MutatorTakeDamage gets called.
 	Level.Game.RegisterDamageMutator( Self );
+
+	// Re-adds armor probes that were removed (picking up a shield belt
+	// destroys every other armor item, the probe included).
+	SetTimer( 0.5, true );
+}
+
+//-----------------------------------------------------------------------------
+// Armor probe upkeep
+//-----------------------------------------------------------------------------
+function ModifyPlayer( Pawn Other )
+{
+	EnsureProbe( Other );
+	Super.ModifyPlayer( Other );
+}
+
+function Timer()
+{
+	local Pawn P;
+
+	for ( P = Level.PawnList; P != None; P = P.NextPawn )
+		EnsureProbe( P );
+}
+
+// Gives P an armor probe if it lacks one, linked at the END of its inventory
+// chain (see HandicapArmorProbe for why).
+function EnsureProbe( Pawn P )
+{
+	local HandicapArmorProbe Probe;
+	local Inventory Last;
+
+	if ( P == None || P.bDeleteMe || !P.bIsPlayer || P.Health <= 0 || P.IsA('Spectator') )
+		return;
+	if ( P.PlayerReplicationInfo == None || P.PlayerReplicationInfo.bIsSpectator )
+		return;
+	if ( P.FindInventoryType( class'HandicapArmorProbe' ) != None )
+		return;
+
+	Probe = Spawn( class'HandicapArmorProbe', P );
+	if ( Probe == None )
+		return;
+
+	Probe.Instigator = P;
+	Probe.BecomeItem();
+	Probe.Inventory = None;
+	if ( P.Inventory == None )
+		P.Inventory = Probe;
+	else
+	{
+		Last = P.Inventory;
+		while ( Last.Inventory != None )
+			Last = Last.Inventory;
+		Last.Inventory = Probe;
+	}
+	Probe.GotoState( 'Idle2' );
+}
+
+// The victim's probe, if it recorded this hit and the record is usable.
+function HandicapArmorProbe GetPendingProbe( Pawn Victim )
+{
+	local HandicapArmorProbe Probe;
+
+	if ( Victim == None )
+		return None;
+	Probe = HandicapArmorProbe( Victim.FindInventoryType( class'HandicapArmorProbe' ) );
+	if ( Probe == None || !Probe.bPending )
+		return None;
+	return Probe;
+}
+
+// Silent replay of the stock armor step (Inventory.ReduceDamage and
+// ArmorAbsorbDamage) over the armors the probe recorded, starting from their
+// recorded charges. Returns the damage left for health. With bApply it also
+// sets the armors' charges (destroying any that run out); otherwise it only
+// computes. It never calls ArmorImpactEffect, so effects aren't repeated.
+function int ReplayArmor( HandicapArmorProbe Probe, int Damage, bool bApply )
+{
+	local int i, Reduced, ArmorDamage;
+	local Inventory A;
+	local name DT;
+
+	if ( Damage < 0 )
+		return 0;
+
+	if ( bApply )
+		for ( i = 0; i < Probe.NumArmors; i++ )
+		{
+			A = Probe.SavedArmor[i];
+			if ( A != None && !A.bDeleteMe )
+				A.Charge = Probe.SavedCharge[i];
+		}
+
+	DT = Probe.PendingType;
+	Reduced = Damage;
+	for ( i = 0; i < Probe.NumArmors && Reduced > 0; i++ )
+	{
+		A = Probe.SavedArmor[i];
+
+		// An armor that fully protects against this damage type stops it.
+		if ( A != None && !A.bDeleteMe && DT != 'None'
+			 && (A.ProtectionType1 == DT || A.ProtectionType2 == DT) )
+			return 0;
+
+		// Armor lets drowning damage through untouched.
+		if ( DT != 'Drowned' )
+		{
+			ArmorDamage = (Reduced * Probe.SavedAbsorption[i]) / 100;
+			if ( ArmorDamage >= Probe.SavedCharge[i] )
+			{
+				ArmorDamage = Probe.SavedCharge[i];
+				if ( bApply && A != None && !A.bDeleteMe )
+					A.Destroy();
+			}
+			else if ( bApply && A != None && !A.bDeleteMe )
+				A.Charge = Probe.SavedCharge[i] - ArmorDamage;
+			Reduced -= ArmorDamage;
+		}
+	}
+	return Reduced;
 }
 
 //-----------------------------------------------------------------------------
@@ -103,8 +226,18 @@ function int ScaleDamage( int Dmg, float Mult )
 function MutatorTakeDamage( out int ActualDamage, Pawn Victim, Pawn InstigatedBy,
 							out Vector HitLocation, out Vector Momentum, name DamageType )
 {
-	local int Slot;
+	local int Slot, Base, Scaled;
 	local float DmgMult;
+	local HandicapArmorProbe Probe;
+
+	// The probe's record of this hit, taken just before the armor step.
+	Probe = GetPendingProbe( Victim );
+	if ( Probe != None )
+	{
+		Probe.bPending = false;
+		if ( Probe.PendingTime != Level.TimeSeconds || Probe.bTooManyArmors )
+			Probe = None;
+	}
 
 	// Only touch damage dealt by one pawn to a *different* pawn.
 	// Self-damage (rocket jumps, etc.) and world damage are left alone.
@@ -126,7 +259,21 @@ function MutatorTakeDamage( out int ActualDamage, Pawn Victim, Pawn InstigatedBy
 			DmgMult = DmgMult * float(HIn[Slot]) / 100.0;
 
 		if ( DmgMult != 1.0 )
-			ActualDamage = ScaleDamage( ActualDamage, DmgMult );
+		{
+			if ( Probe != None )
+			{
+				// Scale the damage BEFORE armor: redo the armor step on the
+				// scaled hit, and apply the difference to what reaches health
+				// (keeping any change an earlier damage mutator made).
+				Base = ReplayArmor( Probe, Probe.PreArmorDamage, false );
+				Scaled = ReplayArmor( Probe, ScaleDamage( Probe.PreArmorDamage, DmgMult ), true );
+				ActualDamage = Max( 0, ActualDamage + Scaled - Base );
+			}
+			else
+				// No probe record (e.g. just picked up a shield belt):
+				// fall back to scaling only the damage that reaches health.
+				ActualDamage = ScaleDamage( ActualDamage, DmgMult );
+		}
 	}
 
 	if ( NextDamageMutator != None )

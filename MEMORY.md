@@ -2,7 +2,7 @@
 
 ## CONFIRMED ROOT CAUSES
 
-None.
+- **Armor ignored the handicap** (confirmed 2026-12-13 against exported 469e source). In stock `Pawn.TakeDamage`, and in both IG+ builds' `bbPlayer.TakeDamage`, `Inventory.ReduceDamage` (the armor step) runs before `MutatorTakeDamage`, so armor was always charged for the unscaled hit. 469e has no mutator hook before the armor step. The fix (`HandicapArmorProbe` plus `HandicapMutator.ReplayArmor`) records the hit before armor and redoes the armor step on the scaled damage.
 
 ## RULED-OUT THEORIES
 
@@ -16,9 +16,11 @@ None.
 - Config section: `[Handicap.HandicapMutator]` in `System\HandicapMutator.ini` (`config(HandicapMutator)` sets the file; the section is Package.Class). The source comment saying `[HandicapMutator.HandicapMutator]` is wrong. Settings: `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
 - `.ini` files stay untracked (global excludesFile).
 - Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
+- `HandicapArmorProbe` is never replicated (`RemoteRole=ROLE_None`), so it must stay at the end of the inventory chain: the owner's client sees a None link where it sits. `EnsureProbe` appends it by hand; never use `AddInventory`/`GiveTo`, which put it at the front. Picking up a shield belt destroys it; the 0.5 s timer re-adds it.
 
 ## CHANGE LOG
 
+- 2026-12-13 — Handicaps now scale damage before armor (armor probe + silent armor replay), on branch `fix/armor-scaling-incoming`.
 - 2026-12-12 — Added open item #2 (source filename vs class name, unconfirmed until a rebuild).
 - 2026-12-12 — Fixed the config section name in the docs to `[Handicap.HandicapMutator]` in `HandicapMutator.ini`.
 - 2026-12-12 — Added LICENSE (no-restrictions permission) crediting Chromelium as the author; credited in README and CLAUDE.md.
