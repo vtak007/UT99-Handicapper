@@ -6,17 +6,16 @@
 |---|---|---|
 | 1 | Install and test on the FMJ server | Open — not yet installed |
 | 2 | Source filename ≠ class name | Accepted — only matters on rebuild |
-| 3 | Armor scaling fix (`fix/armor-scaling-incoming`) | Ready — waiting on your in-game test |
+| 3 | Armor scaling fix (`fix/armor-scaling-incoming`) | Watch — tested OK 2026-12-13, waiting on player feedback |
 | 4–5 | Merge and push the armor fix | Waiting on test, docs and your go-ahead |
 
 ## VERIFY
 
 1. Add `Handicap.HandicapMutator` to the server's mutator list (not ServerPackages) and check the `mutate handicap` / `handicapincomingdmg` commands in-game. Confirm that `mutate handicapannounce on` writes `[Handicap.HandicapMutator]` to `HandicapMutator.ini`.
-3. Test the rebuilt `Handicap.u` (in `C:\UnrealTournament\System`): with `handicapincomingdmg 200` armor should drop about twice as fast; with `handicap 50` on the attacker, the victim's armor should drop about half as fast. Also check that weapons and armor still show on your HUD, the shield belt flashes once per hit, and picking up a shield belt doesn't break it.
 
 ## WATCH
 
-None.
+3. Player feedback on the armor scaling fix: armor should drop in line with the handicap, with no HUD, shield-belt or inventory problems.
 
 ## DECIDE
 
