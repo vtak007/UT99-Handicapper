@@ -18,14 +18,16 @@
 - Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
 - `HandicapArmorProbe` is never replicated (`RemoteRole=ROLE_None`), so it must stay at the end of the inventory chain: the owner's client sees a None link where it sits. `EnsureProbe` appends it by hand; never use `AddInventory`/`GiveTo`, which put it at the front. Picking up a shield belt destroys it; the 0.5 s timer re-adds it.
 
-- Handicapped score tracking (deferred, open item #4): detect match end from `Level.Game.bGameEnded`, not `HandleEndGame`, which `GameInfo.EndGame` calls before `SetEndCams` checks for a tie (confirmed in the stock source). Computing unscaled damage from the victim's real armor undercounts lost frags, and the 100-health cap on pickups can overcount them, so "what if" armor and health should be tracked separately.
+- Handicapped score tracking (deferred, see `open-items.md`): detect match end from `Level.Game.bGameEnded`, not `HandleEndGame`, which `GameInfo.EndGame` calls before `SetEndCams` checks for a tie (confirmed in the stock source). Computing unscaled damage from the victim's real armor undercounts lost frags, and the 100-health cap on pickups can overcount them, so "what if" armor and health should be tracked separately.
 
 ## CHANGE LOG
 
+- 2026-12-19 — `mutate handicapannounce on` and `off` confirmed working on the live server; closed the command-check open item.
+- 2026-12-19 — Player feedback confirms the armor fix works on the live server; closed its open item.
 - 2026-12-19 — Confirmed the armor-fix `Handicap.u` (28,309 bytes) is installed on the live server.
-- 2026-12-19 — Merged the armor fix to `main`; docs updated for it. Added `Handicap Score Explained.md` and deferred handicapped score tracking (open item #4).
+- 2026-12-19 — Merged the armor fix to `main`; docs updated for it. Added `Handicap Score Explained.md` and deferred handicapped score tracking.
 - 2026-12-13 — Handicaps now scale damage before armor (armor probe + silent armor replay), on branch `fix/armor-scaling-incoming`.
-- 2026-12-12 — Added open item #2 (source filename vs class name, unconfirmed until a rebuild).
+- 2026-12-12 — Added an open item (source filename vs class name, unconfirmed until a rebuild).
 - 2026-12-12 — Fixed the config section name in the docs to `[Handicap.HandicapMutator]` in `HandicapMutator.ini`.
 - 2026-12-12 — Added LICENSE (no-restrictions permission) crediting Chromelium as the author; credited in README and CLAUDE.md.
 - 2026-12-12 — Recorded the author's no-restrictions permission; added README.md, CLAUDE.md and Workspace Map.md.
