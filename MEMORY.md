@@ -22,6 +22,7 @@
 
 ## CHANGE LOG
 
+- 2026-12-19 — Confirmed the armor-fix `Handicap.u` (28,309 bytes) is installed on the live server.
 - 2026-12-19 — Merged the armor fix to `main`; docs updated for it. Added `Handicap Score Explained.md` and deferred handicapped score tracking (open item #4).
 - 2026-12-13 — Handicaps now scale damage before armor (armor probe + silent armor replay), on branch `fix/armor-scaling-incoming`.
 - 2026-12-12 — Added open item #2 (source filename vs class name, unconfirmed until a rebuild).

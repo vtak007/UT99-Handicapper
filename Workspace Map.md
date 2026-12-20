@@ -67,7 +67,7 @@ flowchart LR
 | Piece | Location |
 |---|---|
 | UCC build workspace | `C:\UnrealTournament\Handicap\Classes\` (`EditPackages=Handicap` is set) |
-| Live server | NFOservers VPS, UT `System\` folder (install not confirmed; see `open-items.md`) |
+| Live server | NFOservers VPS, UT `System\` folder (armor-fix build installed) |
 
 ## Git
 

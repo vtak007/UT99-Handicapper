@@ -4,14 +4,14 @@
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Install and test on the FMJ server | Open — server install not confirmed |
+| 1 | Check commands on the FMJ server | Open — armor-fix build installed, commands not confirmed |
 | 2 | Source filename ≠ class name | Accepted — only matters on rebuild |
 | 3 | Armor scaling fix | Watch — tested OK 2026-12-13, waiting on player feedback |
 | 4 | Actual vs. handicapped score tracking | Deferred 2026-12-19 — future feature |
 
 ## VERIFY
 
-1. Check that the server's `Handicap.u` is the armor-fix build (28,309 bytes; the original is 17,673). Add `Handicap.HandicapMutator` to the server's mutator list (not ServerPackages) and check the `mutate handicap` / `handicapincomingdmg` commands in-game. Confirm that `mutate handicapannounce on` writes `[Handicap.HandicapMutator]` to `HandicapMutator.ini`.
+1. Check the `mutate handicap` / `handicapincomingdmg` commands in-game. Confirm that `mutate handicapannounce on` writes `[Handicap.HandicapMutator]` to `HandicapMutator.ini`.
 
 ## WATCH
 
