@@ -8,9 +8,11 @@ and the global `~/.claude/CLAUDE.md`; do not duplicate them here.
 
 | File | Purpose |
 |---|---|
-| `Handicap.u` | The compiled package, as downloaded. This is what the server runs. |
+| `Handicap.u` | The compiled package, built from the source here (includes the armor fix). This is the file to install on the server. |
 | `Handicap.int` | Mutator-list entry (`Handicap.HandicapMutator`). |
 | `Source code/Handicap/Classes/Handicap.uc` | Source for class `HandicapMutator`. |
+| `Source code/Handicap/Classes/HandicapArmorProbe.uc` | Invisible per-player item that records each hit before armor, for `ReplayArmor`. |
+| `Handicap Score Explained.md` | Plain-language explainer for players. Describes a planned feature that isn't built yet. |
 | `LICENSE` | Author credit (Chromelium) and the no-restrictions permission. |
 | `README.md` | Features, install, commands and configuration. |
 | `open-items.md` | Outstanding checks and git actions. |

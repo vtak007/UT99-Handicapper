@@ -6,8 +6,8 @@ damage other players deal to them. It's useful for evening out matches between p
 different skill.
 
 Created by **Chromelium** and shared on the UT99 forums. The author allows anyone to modify it however
-they want, with no restrictions (see `LICENSE`). The files here are the original download: the compiled package, its `.int`, and
-the source.
+they want, with no restrictions (see `LICENSE`). This repo holds a modified version: handicaps now scale
+damage before armor (see Features). The original download is in the git history.
 
 ## Features
 
@@ -15,6 +15,8 @@ the source.
   knockback against other players by that percentage.
 - **Incoming handicap**, set with `mutate handicapincomingdmg <100-max>`: multiplies the damage other
   players deal to you (100 = normal, 200 = double).
+- **Armor follows the handicap.** Damage is scaled before armor absorbs it, so armor wears down in line
+  with the handicap. (In the original, armor was always charged for the full, unscaled hit.)
 - **Self-damage and world damage are never changed**, so rocket jumps behave normally.
 - **Optional public announcements** whenever a player changes their handicap. An admin can toggle
   them.
@@ -56,6 +58,11 @@ repo.
 |---|---|---|
 | `bAnnounceHandicap` | `False` | Tell everyone when a player sets or changes a handicap |
 | `MaxIncomingPercent` | `1000` | Highest value allowed for `handicapincomingdmg` (values below 100 reset to 1000) |
+
+## Planned
+
+- **Handicapped score** (not built yet): an estimate of what a player would have scored without their
+  handicap. `Handicap Score Explained.md` describes the idea in plain language.
 
 ## Requirements
 

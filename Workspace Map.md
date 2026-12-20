@@ -20,19 +20,24 @@ Files: see the **Key Files** table in `CLAUDE.md`. Build and install notes: `CLA
 
 | Path | What |
 |---|---|
-| `Handicap.u`, `Handicap.int` | Compiled package and its mutator-list entry (original download) |
-| `Source code/Handicap/Classes/Handicap.uc` | Single source file, class `HandicapMutator` |
+| `Handicap.u`, `Handicap.int` | Compiled package (built from the source here) and its mutator-list entry |
+| `Source code/Handicap/Classes/Handicap.uc` | Class `HandicapMutator` |
+| `Source code/Handicap/Classes/HandicapArmorProbe.uc` | Class `HandicapArmorProbe` |
+| `Handicap Score Explained.md` | Player explainer for a planned feature (not built) |
 | `README.md`, `CLAUDE.md`, `MEMORY.md`, `open-items.md` | Project docs |
 | `LICENSE` | Author credit and no-restrictions permission |
 
 ## Module map
 
-One class, `HandicapMutator extends Mutator`, with `config(HandicapMutator)`. It is loaded from the
+Two classes. `HandicapMutator extends Mutator`, with `config(HandicapMutator)`, is loaded from the
 mutator list and registers itself with `Level.Game.RegisterDamageMutator` in `PostBeginPlay`.
+`HandicapArmorProbe extends Inventory` is a server-only item it gives each player.
 
 | Concern | Symbol(s) |
 |---|---|
 | Damage hook | `MutatorTakeDamage` scales the attacker's outgoing (`HOut`) and the victim's incoming (`HIn`) damage, then calls `NextDamageMutator` |
+| Armor scaling | `HandicapArmorProbe.ArmorAbsorbDamage` records the hit before armor; `GetPendingProbe` and `ReplayArmor` redo the armor step on the scaled damage |
+| Probe upkeep | `EnsureProbe`, called from `ModifyPlayer` and the 0.5 s `Timer` |
 | Rounding | `ScaleDamage` (probabilistic rounding of the fractional part) |
 | Console commands | `Mutate` → `HandleOutgoing` / `HandleIncoming` / `HandleAnnounce` |
 | Per-player slots | `FindSlot`, `GetOrCreateSlot` (fixed arrays, `MAX_SLOTS` = 64) |
@@ -46,7 +51,8 @@ flowchart LR
     M --> HI[HandleIncoming] --> S
     M --> HA[HandleAnnounce] --> CFG[(SaveConfig)]
     G[Game damage] --> TD[MutatorTakeDamage]
-    S --> TD --> SD[ScaleDamage] --> N[NextDamageMutator]
+    G --> P[HandicapArmorProbe] -->|hit before armor| TD
+    S --> TD --> SD[ScaleDamage] --> R[ReplayArmor] --> N[NextDamageMutator]
 ```
 
 ## Data stores & persistence
@@ -60,8 +66,8 @@ flowchart LR
 
 | Piece | Location |
 |---|---|
-| UCC build workspace | `C:\UnrealTournament\` (not set up yet for this package) |
-| Live server | NFOservers VPS, UT `System\` folder (not installed yet; see `open-items.md`) |
+| UCC build workspace | `C:\UnrealTournament\Handicap\Classes\` (`EditPackages=Handicap` is set) |
+| Live server | NFOservers VPS, UT `System\` folder (install not confirmed; see `open-items.md`) |
 
 ## Git
 
@@ -72,7 +78,7 @@ on go-ahead.
 
 | I want to… | Go to |
 |---|---|
-| Change how damage is scaled | `MutatorTakeDamage`, `ScaleDamage` |
+| Change how damage is scaled | `MutatorTakeDamage`, `ScaleDamage`, `ReplayArmor` |
 | Add or change a command | `Mutate` and the `Handle*` functions |
 | Change limits or defaults | `defaultproperties`, `HandleOutgoing` (0–99), `HandleIncoming` (`MaxIncomingPercent`) |
 | Rebuild the package | `CLAUDE.md` → Project Notes (the filename has to be renamed first) |
