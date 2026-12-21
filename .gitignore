@@ -1,0 +1,9 @@
+# .ini files stay local: server configs can hold secrets or PII
+*.ini
+
+# Claude Code local settings
+.claude/
+
+# UT99 / editor leftovers
+*.log
+*.bak
