@@ -26,6 +26,7 @@ Files: see the **Key Files** table in `CLAUDE.md`. Build and install notes: `CLA
 | `Handicap Score Explained.md` | Player explainer for a planned feature (not built) |
 | `README.md`, `CLAUDE.md`, `MEMORY.md`, `open-items.md` | Project docs |
 | `LICENSE` | Author credit and no-restrictions permission |
+| `.gitignore` | Keeps `*.ini`, `.claude/`, logs and backups out of git |
 
 ## Module map
 
@@ -73,7 +74,8 @@ flowchart LR
 ## Git
 
 Remote `vtak007/UT99-Handicapper` (public). Make code changes on feature branches, and merge and push
-on go-ahead.
+on go-ahead. `main` is protected on GitHub (no force-push, no deletion); a history purge would need that
+lifted for the one force-push.
 
 ## Working notes
 

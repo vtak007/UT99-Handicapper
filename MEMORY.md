@@ -14,7 +14,7 @@
 - The source file `Handicap.uc` declares `class HandicapMutator`. To rebuild, place it as `HandicapMutator.uc` in the build tree (UCC expects the filename to match the class).
 - Install as a plain **mutator** (mutator list), not a ServerActor. It is server-side only, so it does **not** go in `ServerPackages`.
 - Config section: `[Handicap.HandicapMutator]` in `System\HandicapMutator.ini` (`config(HandicapMutator)` sets the file; the section is Package.Class). The source comment saying `[HandicapMutator.HandicapMutator]` is wrong. Settings: `bAnnounceHandicap` and `MaxIncomingPercent` (default 1000).
-- `.ini` files stay untracked (global excludesFile).
+- `.ini` files stay untracked (repo `.gitignore` and the global excludesFile).
 - Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
 - `HandicapArmorProbe` is never replicated (`RemoteRole=ROLE_None`), so it must stay at the end of the inventory chain: the owner's client sees a None link where it sits. `EnsureProbe` appends it by hand; never use `AddInventory`/`GiveTo`, which put it at the front. Picking up a shield belt destroys it; the 0.5 s timer re-adds it.
 
@@ -22,6 +22,7 @@
 
 ## CHANGE LOG
 
+- 2026-12-20 — Standardized the repo: added `.gitignore`; Dependabot alerts on; `main` protected (no force-push or deletion); Wiki and Projects off.
 - 2026-12-20 — Confirmed the `handicaplist` build of `Handicap.u` (29,989 bytes) is installed on the live server.
 - 2026-12-20 — Added `mutate handicaplist` (open to all players; lists every handicapped player privately to the asker). `Handicap.u` rebuilt (29,989 bytes); merged to `main`.
 - 2026-12-19 — `mutate handicapannounce on` and `off` confirmed working on the live server; closed the command-check open item.
