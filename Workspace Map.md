@@ -39,7 +39,7 @@ mutator list and registers itself with `Level.Game.RegisterDamageMutator` in `Po
 | Armor scaling | `HandicapArmorProbe.ArmorAbsorbDamage` records the hit before armor; `GetPendingProbe` and `ReplayArmor` redo the armor step on the scaled damage |
 | Probe upkeep | `EnsureProbe`, called from `ModifyPlayer` and the 0.5 s `Timer` |
 | Rounding | `ScaleDamage` (probabilistic rounding of the fractional part) |
-| Console commands | `Mutate` → `HandleOutgoing` / `HandleIncoming` / `HandleAnnounce` |
+| Console commands | `Mutate` → `HandleOutgoing` / `HandleIncoming` / `HandleAnnounce` / `HandleList` (uses `IsListed`) |
 | Per-player slots | `FindSlot`, `GetOrCreateSlot` (fixed arrays, `MAX_SLOTS` = 64) |
 | Messaging | `Announce` (gated on `bAnnounceHandicap`), `PlayerName` |
 | Input parsing | `TrimString`, `IsNumeric` (1–5 digits only) |
@@ -50,6 +50,7 @@ flowchart LR
     M --> HO[HandleOutgoing] --> S[(HOut / HIn slots)]
     M --> HI[HandleIncoming] --> S
     M --> HA[HandleAnnounce] --> CFG[(SaveConfig)]
+    M --> HL[HandleList] -.reads.-> S
     G[Game damage] --> TD[MutatorTakeDamage]
     G --> P[HandicapArmorProbe] -->|hit before armor| TD
     S --> TD --> SD[ScaleDamage] --> R[ReplayArmor] --> N[NextDamageMutator]
@@ -67,7 +68,7 @@ flowchart LR
 | Piece | Location |
 |---|---|
 | UCC build workspace | `C:\UnrealTournament\Handicap\Classes\` (`EditPackages=Handicap` is set) |
-| Live server | NFOservers VPS, UT `System\` folder (armor-fix build installed) |
+| Live server | NFOservers VPS, UT `System\` folder (`handicaplist` build, 29,989 bytes) |
 
 ## Git
 

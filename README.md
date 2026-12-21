@@ -7,7 +7,7 @@ different skill.
 
 Created by **Chromelium** and shared on the UT99 forums. The author allows anyone to modify it however
 they want, with no restrictions (see `LICENSE`). This repo holds a modified version: handicaps now scale
-damage before armor (see Features). The original download is in the git history.
+damage before armor, and `mutate handicaplist` was added (see Features). The original download is in the git history.
 
 ## Features
 
@@ -20,6 +20,8 @@ damage before armor (see Features). The original download is in the git history.
 - **Self-damage and world damage are never changed**, so rocket jumps behave normally.
 - **Optional public announcements** whenever a player changes their handicap. An admin can toggle
   them.
+- **See who is handicapped** with `mutate handicaplist`: anyone can list every handicapped player's
+  settings.
 - **Chains properly with other damage mutators.** It calls the next damage mutator, so the rest of the
   mutator stack isn't affected.
 - **Fractional damage is rounded probabilistically**, so fast-firing weapons still deal the correct
@@ -48,6 +50,7 @@ Type these in the in-game console.
 | `mutate handicapincomingdmg <100-max>` | Anyone | Sets your incoming damage multiplier (100 = normal) |
 | `mutate handicapannounce` | Anyone | Shows whether announcements are on |
 | `mutate handicapannounce <on\|off>` | Admin | Turns announcements on or off and saves the setting |
+| `mutate handicaplist` | Anyone | Lists every player with a handicap and their settings (only you see it) |
 
 ## Configuration
 
