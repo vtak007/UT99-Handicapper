@@ -9,6 +9,7 @@
 //   mutate handicap                   Print your current outgoing setting.
 //   mutate handicapincomingdmg        Print your current incoming setting.
 //   mutate handicapannounce <on|off>  (Admins only) Toggle public announcements.
+//   mutate handicaplist               List every player who has a handicap.
 //
 // Settings persist across deaths and respawns, but are tied to the player's
 // actor, so they are lost on disconnect/reconnect (and on map change).
@@ -311,6 +312,8 @@ function Mutate( string MutateString, PlayerPawn Sender )
 			HandleIncoming( Sender, Arg );
 		else if ( Cmd == "HANDICAPANNOUNCE" )
 			HandleAnnounce( Sender, Arg );
+		else if ( Cmd == "HANDICAPLIST" )
+			HandleList( Sender );
 	}
 
 	Super.Mutate( MutateString, Sender );
@@ -456,6 +459,38 @@ function HandleAnnounce( PlayerPawn Sender, string Arg )
 		Sender.ClientMessage( "Handicap announcements turned ON." );
 	else
 		Sender.ClientMessage( "Handicap announcements turned OFF." );
+}
+
+// Lists every player with a handicap, to the player who asked only.
+// Open to everyone: handicaps are no secret (they can be announced publicly).
+function HandleList( PlayerPawn Sender )
+{
+	local int i, Count;
+
+	for ( i = 0; i < MAX_SLOTS; i++ )
+		if ( IsListed( i ) )
+			Count++;
+
+	if ( Count == 0 )
+	{
+		Sender.ClientMessage( "No players are handicapped." );
+		return;
+	}
+
+	Sender.ClientMessage( "Handicaps (" $ Count $ " players):" );
+	for ( i = 0; i < MAX_SLOTS; i++ )
+		if ( IsListed( i ) )
+			Sender.ClientMessage( PlayerName( HPlayer[i] ) $ ": outgoing " $ HOut[i]
+								  $ "% (deals " $ (100 - HOut[i]) $ "%), incoming "
+								  $ HIn[i] $ "%" );
+}
+
+// True if slot i holds a live player with a non-default handicap.
+function bool IsListed( int i )
+{
+	if ( HPlayer[i] == None || HPlayer[i].bDeleteMe )
+		return false;
+	return HOut[i] > 0 || HIn[i] > 100;
 }
 
 //-----------------------------------------------------------------------------
