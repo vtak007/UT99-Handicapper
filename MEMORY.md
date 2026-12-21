@@ -22,6 +22,7 @@
 
 ## CHANGE LOG
 
+- 2026-12-20 — Confirmed the `handicaplist` build of `Handicap.u` (29,989 bytes) is installed on the live server.
 - 2026-12-20 — Added `mutate handicaplist` (open to all players; lists every handicapped player privately to the asker). `Handicap.u` rebuilt (29,989 bytes); merged to `main`.
 - 2026-12-19 — `mutate handicapannounce on` and `off` confirmed working on the live server; closed the command-check open item.
 - 2026-12-19 — Player feedback confirms the armor fix works on the live server; closed its open item.
