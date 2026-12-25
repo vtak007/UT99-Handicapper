@@ -18,10 +18,11 @@
 - Pre-commit: README/CLAUDE.md are updated only after a change is tested and approved; add a CHANGE LOG entry for every commit.
 - `HandicapArmorProbe` is never replicated (`RemoteRole=ROLE_None`), so it must stay at the end of the inventory chain: the owner's client sees a None link where it sits. `EnsureProbe` appends it by hand; never use `AddInventory`/`GiveTo`, which put it at the front. Picking up a shield belt destroys it; the 0.5 s timer re-adds it.
 
-- Handicapped score tracking (deferred, see `open-items.md`): detect match end from `Level.Game.bGameEnded`, not `HandleEndGame`, which `GameInfo.EndGame` calls before `SetEndCams` checks for a tie (confirmed in the stock source). Computing unscaled damage from the victim's real armor undercounts lost frags, and the 100-health cap on pickups can overcount them, so "what if" armor and health should be tracked separately.
+- Handicapped score tracking (deferred, see `open-items.md`): detect match end from `Level.Game.bGameEnded`, not `HandleEndGame`, which `GameInfo.EndGame` calls before `SetEndCams` checks for a tie (confirmed in the stock source). Computing unscaled damage from the victim's real armor undercounts lost frags, and the 100-health cap on pickups can overcount them, so "what if" armor and health should be tracked separately. After a "what if" kill, further hits on that opponent must be ignored for a while, or one long fight counts as several lost frags.
 
 ## CHANGE LOG
 
+- 2026-12-24 — Documented handicapped score tracking as a possible future feature (method, private end-of-match message, accuracy factors) in the draft plan; nothing built.
 - 2026-12-20 — Standardized the repo: added `.gitignore`; Dependabot alerts on; `main` protected (no force-push or deletion); Wiki and Projects off.
 - 2026-12-20 — Confirmed the `handicaplist` build of `Handicap.u` (29,989 bytes) is installed on the live server.
 - 2026-12-20 — Added `mutate handicaplist` (open to all players; lists every handicapped player privately to the asker). `Handicap.u` rebuilt (29,989 bytes); merged to `main`.

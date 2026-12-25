@@ -5,7 +5,7 @@
 | # | Item | Status |
 |---|---|---|
 | 1 | Source filename ≠ class name | Accepted — only matters on rebuild |
-| 2 | Actual vs. handicapped score tracking | Deferred 2026-12-19 — future feature |
+| 2 | Actual vs. handicapped score tracking | Deferred 2026-12-24 — possible future feature |
 
 ## VERIFY
 
@@ -17,7 +17,7 @@ None.
 
 ## DECIDE
 
-2. When to build handicapped score tracking (actual score + frags lost to the handicap, with a snapshot at the frag limit). Draft plan: `~\.claude\plans\7eb0a009-b528-479d-805a-3cc366e51724-drafts\plan-for-review.md`; also consider tracking "what if" armor and health separately for accuracy. Don't share `Handicap Score Explained.md` with players until it's released.
+2. When to build handicapped score tracking (actual score + frags lost to the handicap, with a snapshot at the frag limit). Draft plan: `~\.claude\plans\7eb0a009-b528-479d-805a-3cc366e51724-drafts\plan-for-review.md` (its 2026-12-24 update has the preferred "what if" health method, private end-of-match message and accuracy factors). Don't share `Handicap Score Explained.md` with players until it's released.
 
 ## BLOCKED
 
