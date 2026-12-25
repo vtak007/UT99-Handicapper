@@ -22,6 +22,7 @@
 
 ## CHANGE LOG
 
+- 2026-12-24 — Added `100x Improvement Plan.md` (five phases, not approved to build yet).
 - 2026-12-24 — Documented handicapped score tracking as a possible future feature (method, private end-of-match message, accuracy factors) in the draft plan; nothing built.
 - 2026-12-20 — Standardized the repo: added `.gitignore`; Dependabot alerts on; `main` protected (no force-push or deletion); Wiki and Projects off.
 - 2026-12-20 — Confirmed the `handicaplist` build of `Handicap.u` (29,989 bytes) is installed on the live server.
